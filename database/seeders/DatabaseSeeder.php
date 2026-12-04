@@ -15,11 +15,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
+        // compte de démonstration (mot de passe : « password », via UserFactory)
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+        ]);
+
+        User::factory(5)->create();
+
+        $this->call([
+            TagSeeder::class,
+            DeckSeeder::class,
+            CardSeeder::class,
         ]);
     }
 }
