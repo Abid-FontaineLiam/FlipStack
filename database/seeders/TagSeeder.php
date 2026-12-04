@@ -9,7 +9,7 @@ class TagSeeder extends Seeder
 {
     public function run(): void
     {
-        $names = ['Langues', 'Histoire', 'Informatique', 'Mathématiques', 'Sciences', 'Géographie'];
+        $names = ['Langues', 'Histoire', 'Informatique', 'Mathématiques', 'Sciences', 'Géographie', 'Musique'];
 
         foreach ($names as $name) {
             Tag::create(['name' => $name]);
