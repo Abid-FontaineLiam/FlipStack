@@ -1,6 +1,9 @@
 *.log
 .DS_Store
 .env
+.out
+.synctex.gz
+.log
 .env.backup
 .env.production
 .phpactor.json

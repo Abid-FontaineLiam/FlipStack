@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt, topsep=4pt}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\textbf{FlipStack}\\[4pt]
+  \large Application web de création et de révision de simple flash cards}
+\author{Projet Laravel --- Projet Laravel PHP, S5\\[2pt]
+  Trinôme : ABID--FONTAINE Lïam, CATRY Benoit, CHANHOUN Marcella}
+\date{Décembre 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Présentation du sujet}
+
+FlipStack est une application web de \textit{flash cards}, qui reprend des méchaniques du logiciel \textbf{\textcolor{blue}{\href{https://apps.ankiweb.net/}{Anki}}}.
+Chaque carte porte une \textit{question au recto} et une \textit{réponse au verso}. Un clic
+sur la carte permet de la retourner pour afficher la réponse.
+
+Toutes les cartes sont regroupées en paquets, eux-mêmes classés par des thèmes que l'utilisateur aura choisi.
+\textit{(Exemple : Langues, Histoire, Informatique, Mathématiques, Sciences, Géographie, ...)}.
+
+\paragraph{Utilité.} Le but de l'application et de permettre aux étudiants de créer leurs propres paquets de
+révision, de les classer par thème et de réviser aussi les paquets partagés par les autres
+utilisateurs. Pendant la révision, chaque utilisateur à la possibilité de \textbf{noter la difficulté} de chaque
+carte : ici les cartes jugées difficiles reviennent plus tôt alors que les cartes faciles plus tard.
+
+\section{Fonctionnalités implémentées}
+
+\subsection{Consultation (accessible à tous)}
+\begin{itemize}
+  \item \textbf{Accueil} : présentation du site et aperçu de six paquets d'exemples.
+  \item \textbf{Liste des paquets} : titre, auteur, thèmes et nombre de cartes de chaque paquet.
+  \item \textbf{Paquets d'un thème} : liste des paquets associés à un thème donné.
+  \item \textbf{Détail d'un paquet} : description, thèmes et grille de cartes retournables d'un clic.
+\end{itemize}
+
+\subsection{Compte utilisateur}
+\begin{itemize}
+  \item \textbf{Inscription} : nom, e-mail unique, mot de passe \textit{(minimum 8 caractères)}.
+        Le mot de passe est stocké haché.
+  \item \textbf{Connexion} par e-mail et mot de passe, puis \textbf{déconnexion}.
+  \item La navigation s'adapte : un visiteur voit « Connexion » et « Inscription » ;
+        un utilisateur connecté voit « Mes paquets », « Nouveau paquet », son nom et
+        le bouton « Déconnexion ».
+\end{itemize}
+
+\subsection{Gestion des paquets et des cartes (utilisateur connecté)}
+\begin{itemize}
+  \item \textbf{Tableau de bord « Mes paquets »} : une liste de ses paquets avec les actions
+        « Réviser », « Modifier » et enfin « Supprimer ».
+  \item \textbf{CRUD complet des paquets} : créer, consulter, modifier et supprimer un paquet
+        (titre, description, thèmes choisis par cases à cocher).
+  \item \textbf{CRUD des cartes} d'un paquet : ajouter, modifier et supprimer une carte
+        (question et réponse).
+  \item Supprimer un paquet supprime aussi ses cartes et ses liens vers les thèmes.
+\end{itemize}
+
+\subsection{Mode révision avec notation de la difficulté}
+\begin{itemize}
+  \item Une interface dédiée n'affiche qu'une seule carte à la fois.
+  \item Après avoir retourné la carte, l'utilisateur la note : \textit{difficile},
+        \textit{moyen} ou \textit{facile}.
+  \item La note détermine quand la carte revient dans le paquet : après environ
+        2 cartes si elle est difficile, 5 si elle est moyenne, 10 si elle est facile.
+  \item Les cartes à revoir passent avant les cartes jamais vues ; des compteurs indiquent
+        le nombre de cartes nouvelles, difficiles, moyennes et faciles.
+  \item Les notes sont \textbf{propres à chaque utilisateur} : dans le détail d'un paquet,
+        chacun voit sa propre note sous chaque carte.
+\end{itemize}
+
+\subsection{Droits d'accès}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{X c c c}
+  \toprule
+  \textbf{Fonctionnalité} & \textbf{Visiteur} & \textbf{Connecté} & \textbf{Propriétaire} \\
+  \midrule
+  Accueil, paquets, thèmes, détail d'un paquet & oui & oui & oui \\
+  Inscription / connexion & oui & --- & --- \\
+  Mes paquets, créer un paquet, réviser et noter & $\to$ connexion & oui & oui \\
+  Modifier / supprimer un paquet & refusé & refusé & oui \\
+  Ajouter / modifier / supprimer une carte & refusé & refusé & oui \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+Les boutons réservés sont masqués pour ceux qui n'y ont pas droit, et les adresses
+correspondantes sont aussi protégées côté serveur, par exemple un visiteur est redirigé vers la
+page de connexion, et un utilisateur qui tente de modifier le paquet d'un autre reçoit une
+erreur 403.
+
+\section{Modèle de données}
+
+L'application repose sur le modèle \code{User} et quatre modèles métier, tous créés par des
+migrations.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{l X X}
+  \toprule
+  \textbf{Modèle} & \textbf{Contenu} & \textbf{Relations} \\
+  \midrule
+  \code{User}   & nom, e-mail, mot de passe & possède des paquets et des notes \\
+  \code{Deck}   & paquet : titre, description & appartient à un utilisateur ; contient des
+                  cartes ; lié à plusieurs thèmes \\
+  \code{Card}   & carte : question, réponse & appartient à un paquet ; reçoit des notes \\
+  \code{Tag}    & thème : nom unique & lié à plusieurs paquets (table pivot \code{deck\_tag}) \\
+  \code{Review} & note de révision : difficulté, position de reprise & relie un utilisateur à
+                  une carte \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Environnement technique}
+
+\begin{itemize}
+  \item Framework \textbf{Laravel 13}, vues \textbf{Blade}.
+  \item Base de données \textbf{MySQL}, tables créées par migrations et remplies par des
+        factories et des seeders (un compte de démonstration et disponible avec \code{test@example.com}).
+  \item Droits gérés par des \textbf{Gates} ; toutes les saisies sont validées et les
+        formulaires protégés contre les attaques CSRF.
+  \item Retournement des cartes réalisé en \textbf{CSS pur}, sans JavaScript.
+  \item Exécution possible sous Docker (PHP 8.4-FPM, Nginx, MySQL 8).
+\end{itemize}
+
+\end{document}
