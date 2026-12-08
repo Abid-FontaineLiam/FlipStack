@@ -15,8 +15,8 @@
 \newcommand{\code}[1]{\texttt{#1}}
 
 \title{\textbf{FlipStack}\\[4pt]
-  \large Application web de création et de révision de simple flash cards}
-\author{Projet Laravel --- Projet Laravel PHP, S5\\[2pt]
+  \large Application web de création et de révision de flash cards simples}
+\author{Projet Laravel\\[2pt]
   Trinôme : ABID--FONTAINE Lïam, CATRY Benoit, CHANHOUN Marcella}
 \date{Décembre 2026}
 
@@ -26,19 +26,19 @@
 
 \section{Présentation du sujet}
 
-FlipStack est une application web de \textit{flash cards}, qui reprend des méchaniques du logiciel \textbf{\textcolor{blue}{\href{https://apps.ankiweb.net/}{Anki}}}.
+FlipStack est une application web de \textit{flash cards}, qui reprend des mécaniques du logiciel \textbf{\textcolor{blue}{\href{https://apps.ankiweb.net/}{Anki}}}.
 Chaque carte porte une \textit{question au recto} et une \textit{réponse au verso}. Un clic
 sur la carte permet de la retourner pour afficher la réponse.
 
-Toutes les cartes sont regroupées en paquets, eux-mêmes classés par des thèmes que l'utilisateur aura choisi.
+Toutes les cartes sont regroupées en paquets, eux-mêmes classés par des thèmes que l'utilisateur aura choisis.
 \textit{(Exemple : Langues, Histoire, Informatique, Mathématiques, Sciences, Géographie, ...)}.
 
-\paragraph{Utilité.} Le but de l'application et de permettre aux étudiants de créer leurs propres paquets de
+\paragraph{Utilité.} Le but de l'application est de permettre aux étudiants de créer leurs propres paquets de
 révision, de les classer par thème et de réviser aussi les paquets partagés par les autres
-utilisateurs. Pendant la révision, chaque utilisateur à la possibilité de \textbf{noter la difficulté} de chaque
-carte : ici les cartes jugées difficiles reviennent plus tôt alors que les cartes faciles plus tard.
+utilisateurs. Pendant la révision, chaque utilisateur a la possibilité de \textbf{noter la difficulté} de chaque
+carte : ici les cartes jugées difficiles reviennent plus tôt alors que les cartes faciles reviennent plus tard.
 
-\section{Fonctionnalités implémentées}
+\section{Fonctionnalités prévues}
 
 \subsection{Consultation (accessible à tous)}
 \begin{itemize}
@@ -129,7 +129,7 @@ migrations.
 \begin{itemize}
   \item Framework \textbf{Laravel 13}, vues \textbf{Blade}.
   \item Base de données \textbf{MySQL}, tables créées par migrations et remplies par des
-        factories et des seeders (un compte de démonstration et disponible avec \code{test@example.com}).
+        factories et des seeders (un compte de démonstration est disponible avec \code{test@example.com}).
   \item Droits gérés par des \textbf{Gates} ; toutes les saisies sont validées et les
         formulaires protégés contre les attaques CSRF.
   \item Retournement des cartes réalisé en \textbf{CSS pur}, sans JavaScript.
